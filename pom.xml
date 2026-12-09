@@ -16,12 +16,18 @@
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
+        <!-- 依赖或发行 profile 改变时，先生成新的普通 JAR，再由 Spring Boot 重新装入依赖。 -->
+        <maven.jar.forceCreation>true</maven.jar.forceCreation>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
     <profiles>
         <profile>
             <id>commercial</id>
             <dependencies>
+                <dependency>
+                    <groupId>com.neatlogic</groupId>
+                    <artifactId>neatlogic-framework-commercial</artifactId>
+                </dependency>
                 <!--                <dependency>-->
                 <!--                    <groupId>com.neatlogic</groupId>-->
                 <!--                    <artifactId>neatlogic-master</artifactId>-->
