@@ -1,0 +1,12 @@
+{
+  "content": [
+    {
+      "type": "功能优化",
+      "detail": [
+        {
+          "msg": "neatlogic-springboot 支持通过根 pom.xml 聚合构建社区版和商业版，使用 neatlogic-springboot-jar 子模块打包，保留原有可执行 JAR 文件名和外部配置目录。"
+        }
+      ]
+    }
+  ]
+}

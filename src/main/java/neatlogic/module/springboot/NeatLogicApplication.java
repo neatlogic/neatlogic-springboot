@@ -156,8 +156,9 @@ public class NeatLogicApplication {
 
     /*
     研发环境启动项目
-    用IntelliJ IDEA启动项目时需要将config目录标记为资源根目录(右键config目录 → Mark Directory as → Resources Root),再设置VM options如下：
+    IntelliJ IDEA 使用 neatlogic-springboot-jar 模块启动，工作目录设为仓库根目录，按环境设置 VM options。
 
+    -Xbootclasspath/a:./config
     -Dlog4j.home=D:\logs2
     -Dlog4j.priority=trace
     -Dfile.encoding=UTF-8
@@ -205,10 +206,10 @@ public class NeatLogicApplication {
     /*
     运行NeatLogicApplication.main方法启动Springboot项目时报错ERROR: nacos获取不到配置且本地config.properties获取失败,请确认nacos服务是否正常或config.properties文件是否存在,如果存在,文件权限是否正常
     错误原因‌
-    neatlogic-springboot/target/classes目录下没有application.properties、config.properties、logback.xml、serverid.conf这些文件
+    运行时类路径中缺少本地配置文件
     解决方法：
-        1.需要将config目录标记为资源根目录(右键config目录 → Mark Directory as → Resources Root)
-        2.将neatlogic-springboot/target目录删除，再运行NeatLogicApplication.main方法启动Springboot项目
+        1.确认仓库根目录的 config 下存在 application.properties、config.properties、logback.xml 和 serverid.conf。
+        2.检查运行配置中的工作目录和外部配置目录路径。
      */
     public static void main(String[] args) {
         SpringApplication application = new SpringApplication(NeatLogicApplication.class);
